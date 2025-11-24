@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Super App 100% Locale</title>
+  
+  <!-- Tailwind CSS via CDN (aucune install) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Alpine.js via CDN (réactivité légère) -->
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-full bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-800 text-white">
+
+  <div class="container mx-auto px-4 py-12">
+    <header class="text-center mb-16">
+      <img src="assets/logo.svg" alt="Logo" class="w-24 h-24 mx-auto mb-6">
+      <h1 class="text-5xl font-bold mb-4">Bienvenue sur mon app 100% locale !</h1>
+      <p class="text-xl opacity-90">Aucun npm, aucun build, zéro installation → juste VS Code + Live Server</p>
+    </header>
+
+    <!-- Todo-list réactive avec Alpine.js -->
+    <div x-data="{ todos: [], newTodo: '' }" class="max-w-2xl mx-auto bg-white/10 backdrop-blur rounded-2xl p-8 shadow-2xl">
+      <h2 class="text-3xl mb-6 text-center">Ma Todo-list (en pur JS + Alpine)</h2>
+      
+      <div class="flex gap-2 mb-6">
+        <input x-model="newTodo" @keyup.enter="todos.push({text: newTodo, done:false}); newTodo=''" 
+               type="text" placeholder="Ajouter une tâche..." 
+               class="flex-1 px-4 py-3 rounded-lg bg-white/20 placeholder-white/60 focus:outline-none focus:ring-4 focus:ring-pink-500">
+        <button @click="todos.push({text: newTodo, done:false}); newTodo=''" 
+                class="px-6 py-3 bg-pink-600 hover:bg-pink-500 rounded-lg font-bold transition">
+          Ajouter
+        </button>
+      </div>
+
+      <ul class="space-y-3">
+        <template x-for="(todo, index) in todos" :key="index">
+          <li class="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-3">
+            <input type="checkbox" x-model="todo.done">
+            <span :class="todo.done ? 'line-through opacity-60' : ''" x-text="todo.text"></span>
+            <button @click="todos.splice(index,1)" class="ml-auto text-red-400 hover:text-red-300">✕</button>
+          </li>
+        </template>
+      </ul>
+
+      <p class="text-center mt-6 opacity-80" x-show="todos.length === 0">Aucune tâche pour le moment 😎</p>
+    </div>
+
+    <!-- Carte avec données chargées depuis JSON -->
+    <div class="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <template x-data="loadUsers()">
+        <div x-show="users.length" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <template x-for="user in users" :key="user.id">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-6 text-center transform hover:scale-105 transition">
+              <img :src="user.avatar" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-pink-500">
+              <h3 class="text-xl font-bold" x-text="user.name"></h3>
+              <p x-text="user.role"></p>
+              <a :href="'mailto:'+user.email" class="text-pink-300 hover:underline" x-text="user.email"></a>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+
+    <footer class="text-center mt-20 opacity-70">
+      <p>Fait avec ❤️ et zéro installation • <a href="about.html" class="underline hover:text-pink-300">À propos</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
